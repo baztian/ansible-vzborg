@@ -20,7 +20,6 @@ provisioner:
     host_vars:
       instance:
         ansible_user: root
-        ansible_connection: community.docker.docker
         ansible_remote_tmp: /var/tmp/ansible-tmp
 verifier:
   name: ansible
