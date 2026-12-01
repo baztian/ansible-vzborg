@@ -3,7 +3,6 @@
   hosts: all
   gather_facts: false
   vars:
-    ansible_connection: community.docker.docker
     ansible_user: root
   tasks:
     - name: Install Ansible test dependencies and prepare temp directory
