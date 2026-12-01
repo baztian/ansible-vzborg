@@ -2,9 +2,16 @@
 - name: Prepare Molecule instance
   hosts: all
   gather_facts: false
+  vars:
+    ansible_connection: community.docker.docker
+    ansible_user: root
   tasks:
-    - name: Check Ansible temporary directory
+    - name: Install Ansible test dependencies and prepare temp directory
       raw: >-
-        id; ls -ld /var/tmp /var/tmp/ansible-tmp;
+        apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y
+        python3 python3-apt jq && mkdir -p /var/tmp/ansible-tmp &&
+        chmod 0700 /var/tmp/ansible-tmp &&
+        chown root:root /var/tmp/ansible-tmp &&
+        id && ls -ld /var/tmp /var/tmp/ansible-tmp &&
         test -w /var/tmp/ansible-tmp
       changed_when: false
