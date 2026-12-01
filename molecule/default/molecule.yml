@@ -5,21 +5,18 @@ driver:
   name: docker
 platforms:
   - name: instance
-    image: geerlingguy/docker-ubuntu2204-ansible:latest
-    pre_build_image: true
-    command: /lib/systemd/systemd
+    image: docker-${MOLECULE_DISTRO:-ubuntu2404}-ansible:latest
+    command: ""
     volumes:
       - "/sys/fs/cgroup:/sys/fs/cgroup:rw"
+    cgroupns_mode: host
     privileged: true
 provisioner:
   name: ansible
   log: true
-  playbooks:
-    prepare: prepare.yml
   inventory:
     host_vars:
       instance:
-        ansible_user: root
-        ansible_remote_tmp: /var/tmp/ansible-tmp
+        ansible_user: ansible
 verifier:
   name: ansible

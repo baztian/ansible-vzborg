@@ -30,9 +30,9 @@ jobs:
           - debian12
     steps:
       - uses: actions/checkout@v7
-      - name: molecule
-        uses: robertdebock/molecule-action@2.6.8
         with:
-          namespace: molecule
-          image: ubuntu
-          tag: '22.04'
+          path: ${{ github.repository }}
+      - name: molecule
+        uses: robertdebock/molecule-action@6.0.1
+        env:
+          MOLECULE_DISTRO: ${{ matrix.distro }}
