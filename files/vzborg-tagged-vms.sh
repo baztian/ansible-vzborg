@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run vzborg sequentially for all config files except 'default'
+# Run vzborg sequentially for all config files except 'default' and 'kuma.env'
 # Only VMs tagged with 'backup' or 'backup-<config_name>' are included
 
 set -e  # Exit on any error
@@ -25,11 +25,13 @@ notify_kuma() {
     fi
 }
 
-# Find all files in /etc/vzborg/ except 'default'
+# Find all files in /etc/vzborg/ except 'default' and 'kuma.env'
 for config_file in "$CONFIG_DIR"/*; do
     [ -f "$config_file" ] || continue
     config_name=$(basename "$config_file")
-    [ "$config_name" = "default" ] && continue
+    case "$config_name" in
+        default|kuma.env) continue ;;
+    esac
     # Get list of VMs with 'backup' tag or 'backup-<config_name>' tag
     VM_IDS=$(pvesh get /cluster/resources --type vm --output-format json | \
         jq -r --arg config "$config_name" \
